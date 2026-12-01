@@ -4,7 +4,7 @@ of: 30
 track: Coding with agents
 title: First real task
 repo: learning-log-06-first-real-task
-status: draft
+status: ready
 ---
 
 `Issue 6 of 30 · Coding with agents`
@@ -78,5 +78,5 @@ WORD COUNT, 2026-11-29.
   + news     ~200 words  from the week file
   total:     ~865 words  against a ~750-950 budget
 
-Status stays draft until André reads it and flips it.
+Read by André and marked ready, 2026-11-30.
 -->
