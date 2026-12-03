@@ -92,10 +92,10 @@ export const products: Product[] = [
   {
     id: 8,
     name: "AI Wrapped",
-    tag: "AI · DATA · PRIVACY",
+    tag: "AI · DATA · STORYTELLING",
     description:
       "Your year with Claude as eight shareable story cards. Your export is analysed in your own browser, so nothing gets uploaded.",
-    status: "in_progress",
+    status: "live",
     month: "Nov 2026",
     url: "/wrapped",
     featured: true,
