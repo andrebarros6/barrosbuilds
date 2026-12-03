@@ -81,7 +81,7 @@ export const products: Product[] = [
   {
     id: 7,
     name: "EMCA Configurator",
-    tag: "ENGINEERING · B2B · CONFIGURATOR",
+    tag: "ENGINEERING · B2B · DEFENCE",
     description:
       "A step-by-step wizard that picks the right backshell, caps, gaskets and dummy receptacles for a connector and exports the bill of materials. No catalogue codes to look up.",
     status: "live",
