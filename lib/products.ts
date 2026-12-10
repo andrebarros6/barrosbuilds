@@ -102,19 +102,21 @@ export const products: Product[] = [
   },
   {
     id: 9,
-    name: "Coming Soon",
-    tag: "TBD",
-    description: "Chosen based on success patterns.",
-    status: "planned",
-    month: "Q4 2026",
+    name: "Uberman",
+    tag: "HEALTH · FITNESS · HABITS",
+    description:
+      "Sleep, training and food in one daily view. Pick a goal and it builds your weekly workouts and daily calorie targets, then adjusts both every two weeks from your real progress.",
+    status: "in_progress",
+    month: "Dec 2026",
   },
   {
     id: 10,
-    name: "Coming Soon",
-    tag: "TBD",
-    description: "Year-end project.",
-    status: "planned",
-    month: "Q4 2026",
+    name: "Achievable Goals",
+    tag: "GOALS · HABITS · PLANNING",
+    description:
+      "Design your year from a life vision down to one tiny action for today, and watch each daily check-in move a real progress bar.",
+    status: "in_progress",
+    month: "Dec 2026",
   },
 ];
 
