@@ -108,6 +108,7 @@ export const products: Product[] = [
       "Sleep, training and food in one daily view. Pick a goal and it builds your weekly workouts and daily calorie targets, then adjusts both every two weeks from your real progress.",
     status: "in_progress",
     month: "Dec 2026",
+    featured: true,
   },
   {
     id: 10,
@@ -117,6 +118,7 @@ export const products: Product[] = [
       "Design your year from a life vision down to one tiny action for today, and watch each daily check-in move a real progress bar.",
     status: "in_progress",
     month: "Dec 2026",
+    featured: true,
   },
 ];
 
