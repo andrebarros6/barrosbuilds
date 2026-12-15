@@ -4,7 +4,7 @@ of: 30
 track: Coding with agents
 title: Plan before code
 repo: learning-log-08-plan-before-code
-status: draft
+status: ready
 ---
 
 `Issue 8 of 30 · Coding with agents`
@@ -78,5 +78,5 @@ WORD COUNT, 2026-12-14.
   + news     ~200 words  from the week file
   total:     ~845 words  against a ~750-950 budget
 
-Not yet read by André. Status stays draft until he marks it ready.
+Read by André and marked ready, 2026-12-15.
 -->
