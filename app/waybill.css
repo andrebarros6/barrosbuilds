@@ -1,0 +1,614 @@
+/* Waybill homepage. Scoped under .wb so /log, /privacy and /terms keep their own look. */
+
+body:has(.wb) {
+  background: #f6e04b;
+}
+
+.wb {
+  --paper: #fbfbf8;
+  --canary: #f6e04b;
+  --pink: #f7cdd6;
+  --rule: #d2302c;      /* printed form lines, stamps */
+  --label: #a3201a;     /* printed small text: passes 4.5:1 on all three papers */
+  --carbon: #1d2b8f;    /* everything "filled in" */
+  --ink: #141414;
+
+  --gap: clamp(12px, 2vw, 28px);
+  --pad: clamp(16px, 2.4vw, 32px);
+
+  background: var(--canary);
+  color: var(--ink);
+  font-family: var(--f-archivo), system-ui, sans-serif;
+  font-variation-settings: "wdth" 100;
+  font-feature-settings: "tnum" 1;
+  padding: var(--gap);
+  min-height: 100vh;
+}
+
+.wb ::selection {
+  background: var(--carbon);
+  color: var(--paper);
+}
+
+.wb a {
+  color: var(--carbon);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.wb a:hover {
+  text-decoration-thickness: 3px;
+}
+
+.wb :focus-visible {
+  outline: 3px solid var(--carbon);
+  outline-offset: 3px;
+}
+
+/* ── Sheets: each section is one copy of the form ─────────────────────── */
+
+.wb-sheet {
+  max-width: 1360px;
+  margin: 0 auto var(--gap);
+  border: 2px solid var(--rule);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+}
+
+.wb-sheet--white { background: var(--paper); }
+.wb-sheet--canary { background: var(--canary); border-color: var(--label); }
+.wb-sheet--pink { background: var(--pink); border-color: var(--label); }
+
+/* A numbered box: number and printed label in a side rail, content beside it. */
+.wb-box {
+  border: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  min-width: 0;
+}
+
+.wb-sheet--canary .wb-box,
+.wb-sheet--pink .wb-box { border-color: var(--label); }
+
+.wb-rail {
+  border-right: 1px solid currentColor;
+  color: var(--label);
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wb-num {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.wb-lab {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 100;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.wb-body {
+  padding: var(--pad);
+  min-width: 0;
+}
+
+.span-12 { grid-column: span 12; }
+.span-7 { grid-column: span 7; }
+.span-5 { grid-column: span 5; }
+.span-4 { grid-column: span 4; }
+
+/* ── Header strip ────────────────────────────────────────────────────── */
+
+.wb-head {
+  grid-column: span 12;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 14px var(--pad);
+  border-bottom: 2px solid var(--rule);
+  color: var(--label);
+}
+
+.wb-doc {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 120;
+}
+
+.wb-mark {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--carbon);
+  text-decoration: none !important;
+}
+
+.wb-mark span { color: var(--rule); }
+
+.wb-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.wb-live {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--carbon);
+  font-variation-settings: "wdth" 110;
+}
+
+/* ── Type ────────────────────────────────────────────────────────────── */
+
+.wb h1 {
+  color: var(--carbon);
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  font-variation-settings: "wdth" 88;
+  text-wrap: balance;
+}
+
+.wb h2 {
+  color: var(--carbon);
+  font-size: clamp(30px, 3.6vw, 52px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  font-variation-settings: "wdth" 90;
+  text-wrap: balance;
+}
+
+.wb h3 {
+  color: var(--carbon);
+  font-size: clamp(24px, 2.2vw, 32px);
+  line-height: 1.05;
+  font-weight: 800;
+  font-variation-settings: "wdth" 92;
+}
+
+.wb p {
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+.wb-lede {
+  margin-top: 24px;
+  font-size: clamp(18px, 1.5vw, 21px) !important;
+  color: var(--ink);
+}
+
+/* ── Route strip ─────────────────────────────────────────────────────── */
+
+.wb-route {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 0;
+  font-size: clamp(18px, 1.8vw, 26px);
+  font-weight: 700;
+  color: var(--carbon);
+}
+
+.wb-route li + li::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  background: var(--rule);
+  margin: 0 12px;
+  vertical-align: middle;
+}
+
+/* ── Stamps ──────────────────────────────────────────────────────────── */
+
+.wb-stamp {
+  display: inline-block;
+  border: 4px solid var(--rule);
+  color: var(--rule);
+  padding: 10px 22px 8px;
+  font-weight: 900;
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 70;
+  transform: rotate(-7deg);
+  mix-blend-mode: multiply;
+  white-space: nowrap;
+}
+
+.wb-stamp small {
+  display: block;
+  font-size: 0.42em;
+  letter-spacing: 0.12em;
+  font-variation-settings: "wdth" 100;
+  margin-top: 3px;
+}
+
+/* The stamp that lands once, when its row first scrolls into view.
+   Always visible: the landing is a press (overshoot, then settle), never a reveal. */
+@media (prefers-reduced-motion: no-preference) {
+  .wb-land[data-landed="true"] {
+    animation: wb-press 340ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes wb-press {
+  0% { scale: 1.35; filter: blur(1.5px); }
+  60% { scale: 0.96; filter: blur(0); }
+  100% { scale: 1; }
+}
+
+/* ── Consignee form ──────────────────────────────────────────────────── */
+
+.wb-form {
+  display: grid;
+  gap: 18px;
+  position: relative;
+}
+
+.wb-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 115;
+  color: var(--label);
+  margin-bottom: 4px;
+}
+
+.wb-field input,
+.wb-field textarea {
+  width: 100%;
+  border: 0;
+  border-bottom: 1.5px solid var(--rule);
+  background: transparent;
+  color: var(--carbon);
+  caret-color: var(--rule);
+  font: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  padding: 6px 0 8px;
+  border-radius: 0;
+}
+
+.wb-field textarea {
+  resize: vertical;
+  min-height: 84px;
+  line-height: 1.4;
+}
+
+.wb-field input::placeholder,
+.wb-field textarea::placeholder {
+  color: #6e5a5a;
+  font-weight: 400;
+}
+
+.wb-field input:focus,
+.wb-field textarea:focus {
+  outline: none;
+  border-bottom: 3px solid var(--carbon);
+  padding-bottom: 6.5px;
+}
+
+.wb-field[data-invalid="true"] input,
+.wb-field[data-invalid="true"] textarea {
+  border-bottom: 3px solid var(--label);
+}
+
+.wb-err {
+  margin-top: 6px;
+  font-size: 14px !important;
+  color: var(--label);
+  font-weight: 600;
+}
+
+.wb-btn {
+  justify-self: start;
+  background: var(--carbon);
+  color: var(--paper);
+  border: 0;
+  font: inherit;
+  font-size: 19px;
+  font-weight: 800;
+  padding: 16px 26px;
+  cursor: pointer;
+  font-variation-settings: "wdth" 105;
+}
+
+.wb-btn:hover { background: #142070; }
+.wb-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.wb-fine {
+  font-size: 14px !important;
+  color: var(--ink);
+}
+
+.wb-received {
+  position: absolute;
+  right: 4%;
+  top: 30%;
+  pointer-events: none;
+}
+
+/* ── Dockets ─────────────────────────────────────────────────────────── */
+
+.wb-dockets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  margin-top: 28px;
+}
+
+.wb-docket {
+  background: var(--paper);
+  border: 1.5px solid var(--label);
+  display: flex;
+  flex-direction: column;
+}
+
+.wb-docket header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.wb-docket .wb-when {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--label);
+  white-space: nowrap;
+}
+
+.wb-docket dl {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  margin: 0;
+  flex: 1;
+}
+
+.wb-docket dt,
+.wb-docket dd {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--rule);
+  margin: 0;
+}
+
+.wb-docket dt {
+  border-right: 1px solid var(--rule);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 115;
+  color: var(--label);
+}
+
+.wb-docket dd {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.wb-docket footer {
+  padding: 16px 20px;
+  font-weight: 700;
+}
+
+/* ── Manifest ────────────────────────────────────────────────────────── */
+
+.wb-table-wrap { overflow-x: auto; margin-top: 24px; }
+
+.wb-manifest {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+.wb-manifest th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 115;
+  color: var(--label);
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--label);
+}
+
+.wb-manifest td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--label);
+  vertical-align: middle;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.wb-manifest .wb-n {
+  color: var(--label);
+  font-weight: 800;
+  width: 48px;
+}
+
+.wb-manifest .wb-name {
+  font-weight: 800;
+  color: var(--carbon);
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.wb-manifest .wb-date {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.wb-manifest .wb-stamp {
+  font-size: 15px;
+  border-width: 2.5px;
+  padding: 4px 8px 3px;
+  transform: rotate(-5deg);
+}
+
+
+.wb-sheet--pink .wb-stamp,
+.wb-sheet--canary .wb-stamp {
+  border-color: var(--label);
+  color: var(--label);
+}
+
+.wb-stamp--transit {
+  border-color: var(--carbon) !important;
+  color: var(--carbon) !important;
+}
+
+/* ── Record ──────────────────────────────────────────────────────────── */
+
+.wb-record {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+
+.wb-record > div {
+  padding: 18px 20px 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.wb-record > div + div {
+  padding-left: 20px;
+  border-left: 1px solid var(--rule);
+}
+
+.wb-record dt {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 115;
+  color: var(--label);
+  margin-bottom: 8px;
+}
+
+.wb-record dd {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.wb-record strong {
+  color: var(--carbon);
+  font-weight: 800;
+}
+
+/* ── Close ───────────────────────────────────────────────────────────── */
+
+.wb-sign {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.wb-sigline {
+  border-bottom: 1.5px solid var(--rule);
+  min-width: min(360px, 100%);
+  padding-bottom: 8px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.wb-foot {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 8px 4px 4px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.wb-foot nav { display: flex; gap: 18px; flex-wrap: wrap; }
+
+.wb-jump { display: none; }
+
+/* ── Small screens ───────────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .span-7, .span-5, .span-4 { grid-column: span 12; }
+  .wb-dockets, .wb-record { grid-template-columns: 1fr; }
+  .wb-record > div + div { padding-left: 0; border-left: 0; }
+}
+
+@media (max-width: 560px) {
+  .wb-box { grid-template-columns: 48px 1fr; }
+  .wb-rail { padding: 12px 6px; }
+  .wb-num { font-size: 20px; }
+  .wb-lab { font-size: 11px; letter-spacing: 0.04em; writing-mode: vertical-rl; transform: rotate(180deg); align-self: start; }
+  .wb-nav { display: none; }
+  .wb-received { top: auto; bottom: 64px; }
+
+  /* Route reads top to bottom on a phone, so no connector starts a line. */
+  .wb-route { flex-direction: column; align-items: flex-start; gap: 0; }
+  .wb-route li + li::before { display: block; width: 2px; height: 14px; margin: 4px 0 4px 8px; }
+
+  /* The primary action stays in the first screen: a jump to box 2 in the header. */
+  .wb-jump {
+    display: inline-block;
+    background: var(--carbon);
+    color: var(--paper) !important;
+    text-decoration: none !important;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 10px 14px;
+  }
+}
+
+/* Manifest as stacked labels on narrow screens: same fields, one label per product. */
+@media (max-width: 700px) {
+  .wb-manifest { min-width: 0; }
+  .wb-manifest thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .wb-manifest, .wb-manifest tbody, .wb-manifest tr, .wb-manifest td { display: block; width: auto; }
+  .wb-manifest tr { border-bottom: 1.5px solid var(--label); padding: 12px 0; position: relative; }
+  .wb-manifest td { border: 0; padding: 3px 0; }
+  .wb-manifest td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--label);
+  }
+  .wb-manifest .wb-n { position: absolute; right: 0; top: 14px; width: auto; }
+  .wb-manifest .wb-name { white-space: normal; }
+}
