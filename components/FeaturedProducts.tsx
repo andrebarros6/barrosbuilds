@@ -25,30 +25,17 @@ export default function FeaturedProducts() {
             borderBottom: "1px solid var(--border)",
           }}
         >
-          <div>
-            <div
-              style={{
-                fontFamily: "'DM Mono', monospace",
-                fontSize: 10,
-                color: "var(--accent2)",
-                letterSpacing: "0.14em",
-                marginBottom: 5,
-              }}
-            >
-              WORK
-            </div>
-            <div
-              style={{
-                fontFamily: "'Syne', sans-serif",
-                fontWeight: 800,
-                fontSize: 22,
-                letterSpacing: "-0.02em",
-                color: "var(--text)",
-              }}
-            >
-              Live &amp; In Progress
-            </div>
-          </div>
+          <h2
+            style={{
+              fontFamily: "'Syne', sans-serif",
+              fontWeight: 800,
+              fontSize: 22,
+              letterSpacing: "-0.02em",
+              color: "var(--text)",
+            }}
+          >
+            Live &amp; In Progress
+          </h2>
         </div>
 
         <div
@@ -102,7 +89,7 @@ export default function FeaturedProducts() {
                 <span
                   style={{
                     fontFamily: "'DM Mono', monospace",
-                    fontSize: 9,
+                    fontSize: 11,
                     letterSpacing: "0.1em",
                     color: "var(--muted)",
                     padding: "3px 8px",
@@ -114,7 +101,7 @@ export default function FeaturedProducts() {
                 </span>
               </div>
 
-              <h4
+              <h3
                 style={{
                   fontFamily: "'Syne', sans-serif",
                   fontWeight: 700,
@@ -124,7 +111,7 @@ export default function FeaturedProducts() {
                 }}
               >
                 {product.name}
-              </h4>
+              </h3>
               <p
                 style={{
                   color: "var(--muted)",
@@ -163,7 +150,7 @@ export default function FeaturedProducts() {
                           : "var(--color-progress)",
                       boxShadow:
                         product.status === "live"
-                          ? "0 0 6px rgba(196,89,58,0.6)"
+                          ? "0 0 6px rgba(204,109,81,0.6)"
                           : "none",
                     }} />
                     {product.status === "live" ? "Open project →" : "In progress · read more →"}
@@ -171,8 +158,9 @@ export default function FeaturedProducts() {
                 ) : "In progress →"}
               </div>
 
-              {/* Ghost month */}
+              {/* Ghost month — decorative */}
               <div
+                aria-hidden="true"
                 style={{
                   position: "absolute",
                   bottom: 16,

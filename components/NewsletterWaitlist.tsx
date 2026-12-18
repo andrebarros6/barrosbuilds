@@ -116,7 +116,7 @@ export default function NewsletterWaitlist() {
             flexWrap: "wrap",
             marginTop: 18,
             fontFamily: "'DM Mono', monospace",
-            fontSize: 11,
+            fontSize: 12,
             letterSpacing: "0.04em",
           }}
         >

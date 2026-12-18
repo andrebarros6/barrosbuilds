@@ -14,22 +14,22 @@
   --border2:   #4f4840;
 
   /* Identity color — terracotta. Used on: CTA, live dots, wordmark, active states. Nowhere else. */
-  --accent:    #c4593a;
+  --accent:    #cc6d51;  /* lifted from #c4593a to pass 4.5:1 as text on --bg/--surface and under dark text */
   --accent2:   #d4882b;  /* amber — in-progress status only */
 
   /* Text stack */
   --text:      #e8dcc8;  /* warm cream — primary */
   --muted:     #a89880;  /* AA-compliant on --bg (~4.6:1) */
-  --dim:       #5a5040;  /* planned status, ghost numbers */
+  --dim:       #7e7059;  /* large text and status marks only (≥3:1 up to --surface2); small text uses --muted */
   --sand:      #c8b08a;  /* secondary interactive text */
 
   /* Status semantics — do not use these colors for anything else */
-  --color-live:     #c4593a;
+  --color-live:     #cc6d51;
   --color-progress: #d4882b;
-  --color-planned:  #5a5040;
+  --color-planned:  #7e7059;
 
   /* Shadows — border-only system, one glow exception */
-  --shadow-glow: 0 0 24px rgba(196, 89, 58, 0.12);
+  --shadow-glow: 0 0 24px rgba(204, 109, 81, 0.12);
 }
 
 * {
@@ -72,7 +72,16 @@ a {
 }
 
 input::placeholder {
-  color: var(--dim);
+  color: var(--muted);
+}
+
+/* Even out heading wraps and avoid one-word last lines in paragraphs. */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 @media (max-width: 640px) {

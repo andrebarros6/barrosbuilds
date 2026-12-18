@@ -185,7 +185,7 @@ export default function WhoThisIsFor() {
         <p
           style={{
             ...mono,
-            fontSize: 11,
+            fontSize: 12,
             color: "var(--muted)",
             letterSpacing: "0.04em",
             lineHeight: 1.7,

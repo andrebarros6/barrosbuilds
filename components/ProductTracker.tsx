@@ -32,30 +32,17 @@ export default function ProductTracker() {
             borderBottom: "1px solid var(--border)",
           }}
         >
-          <div>
-            <div
-              style={{
-                fontFamily: "'DM Mono', monospace",
-                fontSize: 10,
-                color: "var(--accent2)",
-                letterSpacing: "0.14em",
-                marginBottom: 5,
-              }}
-            >
-              THE BUILD
-            </div>
-            <div
-              style={{
-                fontFamily: "'Syne', sans-serif",
-                fontWeight: 800,
-                fontSize: 22,
-                letterSpacing: "-0.02em",
-                color: "var(--text)",
-              }}
-            >
-              10 Products · 2026
-            </div>
-          </div>
+          <h2
+            style={{
+              fontFamily: "'Syne', sans-serif",
+              fontWeight: 800,
+              fontSize: 22,
+              letterSpacing: "-0.02em",
+              color: "var(--text)",
+            }}
+          >
+            10 Products · 2026
+          </h2>
 
           {/* Legend */}
           <div
@@ -63,7 +50,7 @@ export default function ProductTracker() {
               display: "flex",
               gap: 16,
               fontFamily: "'DM Mono', monospace",
-              fontSize: 9,
+              fontSize: 11,
               color: "var(--muted)",
               letterSpacing: "0.06em",
               alignItems: "center",
@@ -136,8 +123,8 @@ export default function ProductTracker() {
                 <div
                   style={{
                     fontFamily: "'DM Mono', monospace",
-                    fontSize: 9,
-                    color: "var(--dim)",
+                    fontSize: 11,
+                    color: "var(--muted)",
                     marginBottom: 6,
                     letterSpacing: "0.06em",
                     fontVariantNumeric: "tabular-nums",
@@ -153,7 +140,7 @@ export default function ProductTracker() {
                   style={{
                     fontFamily: "'Syne', sans-serif",
                     fontWeight: 700,
-                    fontSize: 11,
+                    fontSize: 12,
                     lineHeight: 1.3,
                     color: isLive || isProg ? "var(--text)" : "var(--muted)",
                     flex: 1,
@@ -165,7 +152,7 @@ export default function ProductTracker() {
                   style={{
                     marginTop: 8,
                     fontFamily: "'DM Mono', monospace",
-                    fontSize: 9,
+                    fontSize: 11,
                     letterSpacing: "0.05em",
                     color: "var(--muted)",
                     display: "flex",

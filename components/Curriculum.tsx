@@ -151,7 +151,7 @@ export default function Curriculum() {
             color: "var(--muted)",
             fontSize: 16,
             lineHeight: 1.75,
-            maxWidth: "62ch",
+            maxWidth: "56ch",
             marginBottom: 12,
           }}
         >
@@ -165,7 +165,7 @@ export default function Curriculum() {
             color: "var(--muted)",
             fontSize: 16,
             lineHeight: 1.75,
-            maxWidth: "62ch",
+            maxWidth: "56ch",
             marginBottom: 48,
           }}
         >
@@ -195,7 +195,7 @@ export default function Curriculum() {
                   style={{
                     ...mono,
                     fontSize: 11,
-                    color: "var(--dim)",
+                    color: "var(--muted)",
                     letterSpacing: "0.04em",
                   }}
                 >
@@ -243,7 +243,7 @@ export default function Curriculum() {
                       style={{
                         ...mono,
                         fontSize: 11,
-                        color: "var(--dim)",
+                        color: "var(--muted)",
                         minWidth: 18,
                         fontVariantNumeric: "tabular-nums",
                       }}
@@ -269,7 +269,7 @@ export default function Curriculum() {
         <p
           style={{
             ...mono,
-            fontSize: 11,
+            fontSize: 12,
             color: "var(--muted)",
             letterSpacing: "0.04em",
             lineHeight: 1.7,

@@ -73,7 +73,7 @@ export default function WaitlistForm({ source }: { source: string }) {
             height: 6,
             borderRadius: "50%",
             background: "var(--accent)",
-            boxShadow: "0 0 6px rgba(196,89,58,0.6)",
+            boxShadow: "0 0 6px rgba(204,109,81,0.6)",
             flexShrink: 0,
           }}
         />

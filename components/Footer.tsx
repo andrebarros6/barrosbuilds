@@ -31,7 +31,7 @@ export default function Footer() {
         <div
           style={{
             fontFamily: "'DM Mono', monospace",
-            fontSize: 10,
+            fontSize: 11,
             color: "var(--muted)",
           }}
         >
@@ -43,7 +43,7 @@ export default function Footer() {
             display: "flex",
             gap: 16,
             fontFamily: "'DM Mono', monospace",
-            fontSize: 10,
+            fontSize: 11,
             color: "var(--muted)",
           }}
         >

@@ -128,7 +128,7 @@ export default function NewsletterPage() {
 
           {/* Full pitch — the long-form copy belongs here, where the reader
               has already clicked through and wants the whole case. */}
-          <div style={{ maxWidth: "62ch" }}>
+          <div style={{ maxWidth: "56ch" }}>
             <p style={paragraph}>
               I&apos;m learning to build with AI in public (agents, MCP, RAG, evals,
               context management), one concept at a time. Each week I pick a tool,
@@ -167,9 +167,9 @@ export default function NewsletterPage() {
           <div
             style={{
               fontFamily: "'DM Mono', monospace",
-              fontSize: 11,
+              fontSize: 12,
               color: "var(--muted)",
-              letterSpacing: "0.06em",
+              letterSpacing: "0.04em",
               marginBottom: 14,
             }}
           >
@@ -181,7 +181,7 @@ export default function NewsletterPage() {
           <div
             style={{
               fontFamily: "'DM Mono', monospace",
-              fontSize: 11,
+              fontSize: 12,
               color: "var(--muted)",
               marginTop: 18,
               letterSpacing: "0.04em",

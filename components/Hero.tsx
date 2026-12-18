@@ -31,7 +31,7 @@ export default function Hero() {
         <div
           style={{
             fontFamily: "'DM Mono', monospace",
-            fontSize: 10,
+            fontSize: 11,
             color: "var(--accent2)",
             letterSpacing: "0.14em",
             marginBottom: 18,
@@ -142,7 +142,7 @@ export default function Hero() {
               <div
                 style={{
                   color: "var(--muted)",
-                  fontSize: 10,
+                  fontSize: 11,
                   fontFamily: "'DM Mono', monospace",
                   letterSpacing: "0.07em",
                   marginTop: 3,

@@ -43,7 +43,7 @@ export default function Pillars() {
           <div
             style={{
               fontFamily: "'DM Mono', monospace",
-              fontSize: 10,
+              fontSize: 11,
               color: "var(--muted)",
               letterSpacing: "0.04em",
             }}

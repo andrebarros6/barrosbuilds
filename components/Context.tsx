@@ -10,7 +10,7 @@ export default function Context() {
         <div
           style={{
             fontFamily: "'DM Mono', monospace",
-            fontSize: 10,
+            fontSize: 11,
             color: "var(--accent2)",
             letterSpacing: "0.14em",
             marginBottom: 20,
