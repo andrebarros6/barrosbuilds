@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export default function Footer() {
@@ -17,16 +18,7 @@ export default function Footer() {
           alignItems: "center",
         }}
       >
-        <div
-          style={{
-            fontFamily: "'Syne', sans-serif",
-            fontWeight: 800,
-            fontSize: 15,
-            color: "var(--text)",
-          }}
-        >
-          barros<span style={{ color: "var(--accent)" }}>builds</span>
-        </div>
+        <Image src="/logo/bb-horizontal.svg" alt="Barros Builds" width={182} height={12} />
 
         <div
           style={{

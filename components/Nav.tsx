@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export default function Nav() {
@@ -20,17 +21,24 @@ export default function Nav() {
           padding: "18px 32px",
         }}
       >
-        <div
-          style={{
-            fontFamily: "'Syne', sans-serif",
-            fontWeight: 800,
-            fontSize: 16,
-            color: "var(--text)",
-            letterSpacing: "-0.02em",
-          }}
-        >
-          barros<span style={{ color: "var(--accent)" }}>builds</span>
-        </div>
+        <Link href="/" aria-label="Barros Builds home" style={{ display: "flex", alignItems: "center" }}>
+          <Image
+            className="brand-full"
+            src="/logo/bb-horizontal.svg"
+            alt="Barros Builds"
+            width={197}
+            height={13}
+            priority
+          />
+          <Image
+            className="brand-mark"
+            src="/logo/bb-symbol.svg"
+            alt="Barros Builds"
+            width={34}
+            height={18}
+            priority
+          />
+        </Link>
 
         <ul
           style={{
