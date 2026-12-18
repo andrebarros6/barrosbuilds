@@ -106,8 +106,9 @@ export const products: Product[] = [
     tag: "HEALTH · FITNESS · HABITS",
     description:
       "Sleep, training and food in one daily view. Pick a goal and it builds your weekly workouts and daily calorie targets, then adjusts both every two weeks from your real progress.",
-    status: "in_progress",
+    status: "live",
     month: "Dec 2026",
+    url: "https://uberman.barrosbuilds.com/",
     featured: true,
   },
   {
@@ -128,6 +129,6 @@ export const stats = {
   total: 10,
   live: products.filter((p) => p.status === "live").length,
   inProgress: products.filter((p) => p.status === "in_progress").length,
-  users: 121,  /* 13 OUT + 7 Painel + 101 Crafted + 0 Petit Coeur + 0 Bitcoin Tools — update manually as it grows */
+  users: 121,  /* 13 OUT + 7 Painel + 101 Crafted + 0 Petit Coeur + 0 Bitcoin Tools + 0 Uberman — update manually as it grows */
   yearsExp: "8+",
 };
