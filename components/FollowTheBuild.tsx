@@ -9,24 +9,8 @@ export default function FollowTheBuild() {
       }}
     >
       {/* Secondary CTA — the newsletter waitlist directly above owns the
-          terracotta fill and the glow, so this one stays understated. */}
+          terracotta fill, so this one stays understated. */}
       <div className="wrap" style={{ position: "relative" }}>
-          <div
-            style={{
-              fontFamily: "'DM Mono', monospace",
-              fontSize: 10,
-              color: "var(--accent2)",
-              letterSpacing: "0.14em",
-              marginBottom: 20,
-              display: "flex",
-              alignItems: "center",
-              gap: 8,
-            }}
-          >
-            <span style={{ display: "inline-block", width: 18, height: 1, background: "var(--accent2)" }} />
-            FOLLOW THE BUILD
-          </div>
-
           <h2
             style={{
               fontFamily: "'Syne', sans-serif",

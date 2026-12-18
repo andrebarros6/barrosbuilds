@@ -12,20 +12,6 @@ export default function Hero() {
         borderBottom: "1px solid var(--border)",
       }}
     >
-      {/* Subtle terracotta glow — top right */}
-      <div
-        style={{
-          position: "absolute",
-          top: -60,
-          right: -60,
-          width: 320,
-          height: 280,
-          background: "radial-gradient(ellipse, var(--accent) 0%, transparent 65%)",
-          opacity: 0.06,
-          pointerEvents: "none",
-        }}
-      />
-
       <div className="wrap" style={{ position: "relative" }}>
         {/* Eyebrow */}
         <div

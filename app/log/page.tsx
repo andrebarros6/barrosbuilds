@@ -44,20 +44,6 @@ export default function NewsletterPage() {
       <Nav />
 
       <section style={{ padding: "72px 0 40px", position: "relative", overflow: "hidden" }}>
-        <div
-          style={{
-            position: "absolute",
-            top: -140,
-            left: "50%",
-            transform: "translateX(-50%)",
-            width: 760,
-            height: 340,
-            background: "radial-gradient(ellipse, var(--accent) 0%, transparent 60%)",
-            opacity: 0.06,
-            pointerEvents: "none",
-          }}
-        />
-
         <div className="wrap" style={{ position: "relative" }}>
           <Link
             href="/"

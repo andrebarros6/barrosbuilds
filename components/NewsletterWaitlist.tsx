@@ -21,20 +21,6 @@ export default function NewsletterWaitlist() {
         overflow: "hidden",
       }}
     >
-      <div
-        style={{
-          position: "absolute",
-          top: -120,
-          left: "50%",
-          transform: "translateX(-50%)",
-          width: 700,
-          height: 300,
-          background: "radial-gradient(ellipse, var(--accent) 0%, transparent 60%)",
-          opacity: 0.05,
-          pointerEvents: "none",
-        }}
-      />
-
       <div className="wrap" style={{ position: "relative" }}>
         {/* Wordmark sits above the headline (Syne 800); the headline text
             itself stays fixed and does not absorb the name. */}
