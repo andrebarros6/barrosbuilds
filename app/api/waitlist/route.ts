@@ -35,6 +35,15 @@ function rateLimited(ip: string): boolean {
 }
 
 export async function POST(request: Request) {
+  // Preview deployments (draft branches) must never write real signups or
+  // send welcome emails, even when the preview has production credentials.
+  if (process.env.VERCEL_ENV === "preview") {
+    return NextResponse.json(
+      { error: "Sign-up is off in this preview. Use barrosbuilds.com/log to join." },
+      { status: 503 }
+    );
+  }
+
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
