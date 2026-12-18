@@ -100,3 +100,16 @@ p {
     gap: 20px;
   }
 }
+
+/* Logo: full lockup on desktop, B. symbol on small screens */
+.brand-mark {
+  display: none;
+}
+@media (max-width: 640px) {
+  .brand-full {
+    display: none;
+  }
+  .brand-mark {
+    display: block;
+  }
+}
