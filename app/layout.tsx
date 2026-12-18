@@ -5,6 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Barros Builds · Data & AI Products",
   description: "Data analyst turned product builder. Shipping AI-powered products in 2026.",
+  manifest: "/site.webmanifest",
   openGraph: {
     title: "Barros Builds · Data & AI Products",
     description: "Data analyst turned product builder. Shipping AI-powered products in 2026.",
