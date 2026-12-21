@@ -4,7 +4,7 @@ of: 30
 track: Working with the models
 title: Context engineering
 repo: learning-log-05-context-engineering
-status: draft
+status: ready
 ---
 
 `Issue 5 of 30 · Working with the models`
@@ -52,7 +52,7 @@ A small coffee roaster has three emails to answer, and a shared drive of about 1
 3. **Answer them again** with only your selection.
 4. **Compare** the size, the answers, and anything the whole-drive replies said that yours couldn't.
 
-My selections were 97% smaller, and on Sonnet and Opus both versions got every answer right. Haiku is a different story, and so is what the whole-drive replies said that my selections couldn't. Both are in SOLUTION.md on the repo's solution branch. Do the exercise first.
+In the reference run, Claude Code ran each chat as a fresh session (SOLUTION.md says how). The selections were 97% smaller, and on Sonnet and Opus both versions got every answer right. Haiku is a different story, and so is what the whole-drive replies said that the selections couldn't. Both are in SOLUTION.md on the repo's solution branch. Do the exercise first.
 
 **Then find the largest prompt in your own work**, the one where you paste a whole document because choosing is harder, and cut it by half without losing quality.
 
@@ -84,5 +84,6 @@ WORD COUNT — 2026-11-23.
 The finding is cut to what doesn't spoil the exercise (2026-11-23). Haiku's
 results and the dropped email archive live only in SOLUTION.md.
 
-Status stays draft until André reads it and flips it.
+Read by André and marked ready 2026-12-21. The finding was reworded the
+same day so it no longer says André made the selections: Claude Code did.
 -->
