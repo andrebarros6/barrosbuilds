@@ -4,7 +4,7 @@ of: 30
 track: Working with the models
 title: Reusable setup
 repo: learning-log-04-reusable-setup
-status: draft
+status: ready
 ---
 
 `Issue 4 of 30 · Working with the models`
@@ -51,7 +51,7 @@ A small coffee roaster has three prompts it pastes every week: a customer reply,
 4. **Run the same inputs** in the project. No score should get worse.
 5. **Jump to January** and run two more without touching the setup.
 
-Before I changed anything, five of the six outputs failed, four of them straight from a line one prompt had wrong. The setup cut what I type each time from 243, 119 and 117 words to 22, 49 and 40. It didn't hold quality on its own, though. I'd merged three tone lines into "warm and plain", and both product descriptions came back with tasting notes that weren't on the card. Tone differs by reader, not just thresholds. And a version that kept wholesale prices in the setup scored perfectly in November, then quoted a January price nobody had confirmed since. The November scoreboard would never have shown it.
+In the reference run, Claude Code ran each chat as a fresh session (SOLUTION.md has the details). Before anything changed, five of the six outputs failed, four of them straight from a line one prompt had wrong. The setup cut what you type each time from 243, 119 and 117 words to 22, 49 and 40. It didn't hold quality on its own, though. It merged three tone lines into "warm and plain", and both product descriptions came back with tasting notes that weren't on the card. Tone differs by reader, not just thresholds. And a version that kept wholesale prices in the setup scored perfectly in November, then quoted a January price nobody had confirmed since. The November scoreboard would never have shown it.
 
 **Then do it for the assistant setup you use most**: the prompts you keep in a notes file and paste at the top of chats.
 
@@ -63,7 +63,8 @@ content/learning-log/weeks/ and supplies the footer (PRD D1, D13).
 The finding comes from the runs in SOLUTION.md on the repo's solution branch
 (Claude Code subagents, 20 Nov 2026; counted as the solution run by decision
 of 2026-11-23, see the curriculum's production method). Written 2026-11-23.
-Status stays draft until André reads it and flips it.
+Read by André and marked ready 2026-12-21. The finding was reworded the
+same day so it no longer says André ran the chats: Claude Code did.
 
 Free plan check, 2026-11-14: Anthropic's help centre says projects and
 project instructions are available on the free plan, up to five projects.

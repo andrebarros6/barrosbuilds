@@ -4,7 +4,7 @@ of: 30
 track: Coding with agents
 title: CLAUDE.md
 repo: learning-log-07-claude-md
-status: draft
+status: ready
 ---
 
 `Issue 7 of 30 · Coding with agents`
@@ -80,5 +80,7 @@ WORD COUNT, 2026-12-07.
   + news     ~200 words  from the week file
   total:     ~865 words  against a ~750-950 budget
 
-Not yet read by André. Status stays draft until he marks it ready.
+Read by André and marked ready 2026-12-21. Paid-plan line rechecked the
+same day: code.claude.com/docs/en/setup says the free claude.ai plan does
+not include Claude Code access. Recheck at send time.
 -->
